@@ -173,8 +173,6 @@
         linear-gradient(135deg, color-mix(in srgb, var(--surface-strong) 98%, transparent), color-mix(in srgb, var(--surface) 95%, transparent)),
         var(--surface);
       box-shadow: var(--shadow);
-      display: grid;
-      gap: 28px;
     }
 
     .eyebrow,
@@ -191,7 +189,15 @@
       display: grid;
       grid-template-columns: minmax(0, 1.7fr) minmax(300px, 0.9fr);
       gap: 28px;
-      align-items: end;
+      align-items: start;
+    }
+
+    .hero-intro .eyebrow {
+      margin-bottom: 12px;
+    }
+
+    .hero-intro .lede {
+      margin-top: 12px;
     }
 
     h1, h2, h3 {
@@ -203,7 +209,6 @@
 
     h1 {
       font-size: clamp(3rem, 6vw, 5rem);
-      max-width: 10ch;
     }
 
     h2 {
@@ -803,9 +808,9 @@
 
   <main id="top" class="shell">
     <section class="hero" aria-labelledby="hero-title">
-      <span class="eyebrow">Digital Transformation Leadership Profile</span>
       <div class="hero-grid">
-        <div>
+        <div class="hero-intro">
+          <span class="eyebrow">Chief Technology Officer at 10 Federal</span>
           <h1 id="hero-title">Brian Oakley</h1>
           <p class="lede">
             Executive leader focused on driving digital transformation, aligning technology capabilities with business operations, and advancing innovation including early AI adoption across complex, growth-oriented organizations.
@@ -1076,16 +1081,16 @@
               <span class="section-label">Interactive Timeline</span>
               <h3 style="margin-top: 8px;">Explore roles by date</h3>
             </div>
-            <div class="timeline-date" id="timeline-date-label">Jul 2005</div>
+            <div class="timeline-date" id="timeline-date-label">Dec 2026</div>
           </div>
           <input
             id="career-slider"
             class="timeline-slider"
             type="range"
             min="0"
-            max="249"
+            max="257"
             step="1"
-            value="249"
+            value="257"
             aria-label="Career timeline date slider"
           >
           <div class="timeline-marks" aria-hidden="true">
@@ -1099,12 +1104,12 @@
         </article>
         <article class="panel" id="timeline-detail-panel">
           <div class="timeline-role-title">
-            <span class="period" id="timeline-role-period">Dec 2022 - Present</span>
+            <span class="period" id="timeline-role-period">Aug 2026 - Present</span>
             <h3 id="timeline-role-company">10 Federal Storage</h3>
-            <p id="timeline-role-title">Vice President, Information Technology</p>
+            <p id="timeline-role-title">Chief Technology Officer (CTO)</p>
           </div>
           <p id="timeline-role-overview">
-            Lead enterprise transformation strategy for a rapidly scaling, private-equity-backed operating platform supporting a distributed national footprint.
+            Lead enterprise technology, data, and AI strategy as a member of 10 Federal's executive leadership team.
           </p>
           <ul class="timeline-detail-list" id="timeline-role-details"></ul>
         </article>
@@ -1266,6 +1271,8 @@
     (function () {
       var startYear = 2005;
       var startMonth = 7;
+      var now = new Date();
+      var currentMonthIndex = (now.getFullYear() - startYear) * 12 + now.getMonth() + 1 - startMonth;
       var monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
       var slider = document.getElementById("career-slider");
       var dateLabel = document.getElementById("timeline-date-label");
@@ -1361,15 +1368,28 @@
         {
           company: "10 Federal Storage",
           title: "Vice President, Information Technology",
-          period: "Dec 2022 - Present",
-          focus: "Acts as the senior transformation leader for a scaling private-equity-backed operating platform, using systems, data, automation, and AI to modernize execution and improve business performance.",
+          period: "Dec 2022 - Jul 2026",
+          focus: "Built the technology function and led modernization across systems, data, automation, and customer workflows as the company scaled.",
           startIndex: 209,
-          endIndex: 249,
+          endIndex: 252,
           details: [
             "Built the technology organization from the ground up to support a national operating footprint, establishing leadership structure, standards, priorities, and operating discipline.",
             "Defined and executed enterprise transformation initiatives spanning data architecture, automation, AI-enabled customer workflows, and cloud-based integration infrastructure.",
             "Designed and implemented a unified enterprise data platform that improved reporting transparency and decision speed across the organization while enabling analytics, automation, and AI use cases.",
             "Introduced automation and computer-vision-supported operating processes that materially reduced manual workload, improved execution accuracy, and reinforced a strategy focused on scalability, reliability, and measurable operational impact."
+          ]
+        },
+        {
+          company: "10 Federal Storage",
+          title: "Chief Technology Officer (CTO)",
+          period: "Aug 2026 - Present",
+          focus: "Lead enterprise technology, data, and AI strategy as a member of 10 Federal's executive leadership team.",
+          startIndex: 253,
+          endIndex: Math.max(253, currentMonthIndex),
+          details: [
+            "Partner with the president, co-founders, and operating leaders to align technology investment and priorities with how the business operates and grows.",
+            "Lead a multidisciplinary team across IT operations, data, software, product, and process improvement. Oversee technology operations, cybersecurity, business continuity, and vendor strategy.",
+            "Guide the use of the Unified Data Platform, AI, and automation to improve customer engagement and simplify work across a distributed property portfolio."
           ]
         }
       ];
@@ -1437,6 +1457,8 @@
         renderRole(event.target.value);
       });
 
+      slider.max = String(roles[roles.length - 1].endIndex);
+      slider.value = slider.max;
       renderRole(slider.value);
     })();
   </script>
